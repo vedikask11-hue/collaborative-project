@@ -1,0 +1,13 @@
+#!/bin/sh
+
+echo "Running pre-commit quality check..."
+
+if git diff --cached --name-only | grep -Eq '(^|/)invalid\.txt$'
+then
+    echo "ERROR: Invalid file detected!"
+    echo "Commit blocked."
+    exit 1
+fi
+
+echo "Pre-commit check passed!"
+exit 0
